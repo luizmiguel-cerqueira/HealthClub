@@ -1,14 +1,20 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
-import { banco } from './db';
+import 'dotenv/config';
+import { Client } from 'pg';
 
 (async () => {
-  const sql = readFileSync(join(__dirname, '..', 'db', 'schema.sql'), 'utf8');
-  const migracao = readFileSync(join(__dirname, '..', 'db', 'migrar_portugues.sql'), 'utf8');
-  const assinaturas = readFileSync(join(__dirname, '..', 'db', 'migrar_assinaturas.sql'), 'utf8');
-  await banco.query(['BEGIN;', migracao, sql, assinaturas, 'COMMIT;'].join('\n'));
-  console.log('Banco de dados pronto.');
-  await banco.end();
+  if (!process.env.URL_BANCO) throw new Error('Defina URL_BANCO antes de executar o script.');
+  const arquivo = process.argv.includes('--dados') ? 'dados_iniciais.sql' : 'schema.sql';
+  const sql = readFileSync(join(__dirname, '..', 'db', arquivo), 'utf8');
+  const conexao = new Client({ connectionString: process.env.URL_BANCO });
+  await conexao.connect();
+  try {
+    await conexao.query(['BEGIN;', sql, 'COMMIT;'].join('\n'));
+    console.log(arquivo, 'executado com sucesso.');
+  } finally {
+    await conexao.end();
+  }
 })().catch((erro) => {
   console.error(erro);
   process.exit(1);

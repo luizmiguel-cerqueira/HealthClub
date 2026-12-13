@@ -10,7 +10,8 @@ Pré-requisitos: Node.js 20 ou mais novo e PostgreSQL local ou via Docker.
 npm install
 # Apenas na primeira instalação, copie .env.example para .env e ajuste as credenciais.
 docker compose up -d        # somente se usar o banco do Docker
-npm run db:init             # cria ou migra as tabelas
+npm run db:init             # cria a estrutura sem dados
+npm run db:dados            # opcional, cadastra o plano para testar assinaturas
 npm run dev                 # http://localhost:3000
 ```
 
@@ -18,11 +19,11 @@ Preencha no `.env` ao menos `MP_TOKEN_ACESSO` e `MP_CHAVE_PUBLICA` (credenciais 
 
 Veja as nove tabelas e seus relacionamentos no [modelo de dados](MODELO_DADOS.md).
 
-## Configuração e migração
+## Configuração do banco
 
 No PostgreSQL 19 desta máquina, URL_BANCO aponta para 127.0.0.1 na porta 5433. O exemplo usa a porta 5432 do Docker. Mantenha as credenciais locais no arquivo .env.
 
-Para atualizar uma instalação antiga, pare a aplicação e confira as chaves em .env.example. Transfira os valores para os nomes novos, inclusive de DATABASE_URL para URL_BANCO. Execute npm run db:init antes de iniciar a nova versão. A migração e a criação do esquema compartilham uma transação e podem ser repetidas. As variáveis PORT e NODE_ENV mantêm os nomes usados pela plataforma.
+Defina `URL_BANCO` e execute `npm run db:init` para criar as nove tabelas vazias com `db/schema.sql`. O comando preserva os dados existentes. Para habilitar a contratação, execute `npm run db:dados` separadamente. O arquivo `db/dados_iniciais.sql` cadastra o plano HealthClub Mensal de R$ 69,90 sem sobrescrever um plano de mesmo nome.
 
 Os caminhos HTTP foram mantidos. Clientes externos precisam usar os novos campos JSON.
 

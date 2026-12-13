@@ -8,6 +8,7 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "db:init": "tsx src/initDb.ts",
+    "db:dados": "tsx src/initDb.ts --dados",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test src/*.test.ts"
   },

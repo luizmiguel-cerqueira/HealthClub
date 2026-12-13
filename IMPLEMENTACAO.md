@@ -10,7 +10,7 @@ Legenda:
 - `[~]` parcialmente implementado ou depende de configuração/contrato externo
 - `[ ]` ainda pendente
 
-Consulte [o modelo de dados](MODELO_DADOS.md) para as nove tabelas, seus relacionamentos e as regras de migração.
+Consulte [o modelo de dados](MODELO_DADOS.md) para as nove tabelas, seus relacionamentos e a instalação.
 
 ## 1. Visão geral
 

@@ -1,12 +1,12 @@
 # HealthClub — ponto de retomada de 13/12/2026
 
-O último trabalho concluído foi a migração para nove tabelas e a adaptação da aplicação. A próxima tarefa ainda não foi escolhida.
+O último trabalho concluído foi a consolidação do esquema em português. O comando `npm run db:init` cria a estrutura e `npm run db:dados` cadastra o plano separadamente. A próxima tarefa ainda não foi escolhida.
 
 ## Ambiente local
 
 - Node.js, TypeScript, Express 5 e PostgreSQL 19 em 127.0.0.1, porta 5433. Banco e usuário da aplicação chamados `healthclub`. O PostgreSQL 18 é outra instância. O Docker é opcional e usa outra porta.
 - A conexão fica em `URL_BANCO` no arquivo local `.env`. Preserve esse arquivo. O `.env.example` contém exemplos. As variáveis internas foram traduzidas para português. PORT, NODE_ENV e campos exigidos pelos provedores mantêm seus nomes.
-- Execute `npm run dev` para iniciar a aplicação local. Consulte `/health` na porta 3000. A migração já foi aplicada. Não é preciso recriar o banco para retomar.
+- Execute `npm run dev` para iniciar a aplicação local. Consulte `/health` na porta 3000. Não é preciso recriar o banco para retomar.
 
 ## Estado verificado
 

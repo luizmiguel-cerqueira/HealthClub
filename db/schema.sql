@@ -20,9 +20,6 @@ CREATE TABLE IF NOT EXISTS planos (
   ativo BOOLEAN NOT NULL DEFAULT true,
   data_cadastro TIMESTAMPTZ NOT NULL DEFAULT now()
 );
-INSERT INTO planos (nome, valor, periodicidade)
-SELECT 'HealthClub Mensal', 69.90, 'mensal'
-WHERE NOT EXISTS (SELECT 1 FROM planos WHERE nome = 'HealthClub Mensal');
 
 CREATE TABLE IF NOT EXISTS assinaturas (
   id_assinatura BIGSERIAL PRIMARY KEY,
@@ -95,6 +92,7 @@ CREATE TABLE IF NOT EXISTS notificacoes_recebidas (
 );
 CREATE INDEX IF NOT EXISTS notificacoes_pendentes ON notificacoes_recebidas(data_recebimento)
   WHERE data_processamento IS NULL;
+CREATE INDEX IF NOT EXISTS notificacoes_assinatura ON notificacoes_recebidas(id_assinatura);
 
 CREATE TABLE IF NOT EXISTS fila_integracao (
   id_integracao BIGSERIAL PRIMARY KEY,
@@ -108,6 +106,7 @@ CREATE TABLE IF NOT EXISTS fila_integracao (
   data_conclusao TIMESTAMPTZ
 );
 CREATE INDEX IF NOT EXISTS integracoes_pendentes ON fila_integracao(situacao) WHERE situacao = 'pendente';
+CREATE INDEX IF NOT EXISTS fila_cliente ON fila_integracao(id_cliente);
 
 CREATE TABLE IF NOT EXISTS campanhas (
   id_campanha BIGSERIAL PRIMARY KEY,

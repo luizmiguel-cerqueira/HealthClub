@@ -16,15 +16,15 @@ erDiagram
 
 ## Operação
 
-- O gatilho registrar_historico grava a situação inicial e as mudanças de situação. Na migração só há informação sobre o estado conhecido naquele momento.
+- O gatilho registrar_historico grava a situação inicial e as mudanças de situação.
 - Cada entrega do Mercado Pago fica em notificacoes_recebidas. O vínculo pode ficar vazio para eventos desconhecidos ou com erro. O identificador da cobrança recorrente evita duplicar mensalidades e é separado do identificador do pagamento. A autorização da assinatura sozinha não cria pagamento.
 - A ativação gera um número permanente por cliente, sem campanha. A reativação reutiliza esse número. Os números vinculados a campanhas são únicos dentro de cada campanha. A aplicação ainda não realiza sorteios.
 - A entrada e a saída da situação ativa geram tarefas de inclusão e remoção na fila da TotalPass. No modo CSV, a conclusão indica a geração da lista.
 - A data do pagamento, a forma de pagamento e a próxima cobrança podem ficar vazias. A aplicação não estima essas informações.
 
-## Instalação e migração
+## Instalação
 
-Execute npm run db:init com a aplicação parada. A inicialização usa os arquivos db/migrar_portugues.sql, db/schema.sql e db/migrar_assinaturas.sql em uma única transação. A migração preserva os identificadores antigos como referências de cliente e assinatura. O esquema anterior não armazenava preços individuais, por isso os registros antigos recebem o valor do plano mensal.
+Defina `URL_BANCO` e execute `npm run db:init` para criar as nove tabelas vazias com `db/schema.sql`. O comando preserva os dados existentes. Para habilitar a contratação, execute `npm run db:dados` separadamente. O arquivo `db/dados_iniciais.sql` cadastra o plano HealthClub Mensal de R$ 69,90 sem sobrescrever um plano de mesmo nome.
 
 ## Campos
 
