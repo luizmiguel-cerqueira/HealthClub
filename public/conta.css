@@ -82,7 +82,7 @@ button { cursor: pointer; border: 0; padding: 0; background: transparent; }
   aspect-ratio: 514 / 565;
   z-index: -1;
   /* A mesma foto da capa, sem o preço ou as chamadas da página inicial. */
-  background: url("Homepage HealthClub em Dourado e Marinho.png") 70.82% 28.99% / 325.29% auto no-repeat;
+  background: url("imagens/capa.png") 70.82% 28.99% / 325.29% auto no-repeat;
   mask-image: linear-gradient(black 38%, transparent 99%);
 }
 .retrato p { font: italic 700 clamp(2rem, 3.5vw, 3.15rem)/1.06 Montserrat, sans-serif; letter-spacing: -.053em; }
