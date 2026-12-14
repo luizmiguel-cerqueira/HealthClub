@@ -1,0 +1,396 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("fontes/dm-sans.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Montserrat;
+  src: url("fontes/montserrat-italico.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* No desenho de 1672 px, 1 rem equivale a 16 px. */
+html {
+  font-size: calc(100vw / 104.5);
+  background-color: #020d19;
+  color: #fafafa;
+  font-family: "DM Sans", sans-serif;
+  --dourado: #ffaf41;
+  --letras: linear-gradient(160deg, #ffd065, #e4911d 34%, #ffbf47 51%, #d68616 78%, #ffbb43);
+}
+
+* { box-sizing: border-box; }
+body, p, ul, h1, h2 { margin: 0; }
+ul { list-style: none; padding: 0; }
+a { color: inherit; text-decoration: none; }
+svg { display: block; }
+:focus-visible { outline: 3px solid #ffc761; outline-offset: 4px; }
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 18% 37% at -4% 101%, #382115, transparent 88%),
+    radial-gradient(ellipse 16% 20% at 103% 105%, #442716, transparent 91%),
+    radial-gradient(ellipse 31% 27% at 61% 72%, #24170f, transparent 78%),
+    radial-gradient(ellipse 42% 21% at 25% 74%, #1a1e24, transparent 89%),
+    linear-gradient(105deg, #0a1724, #020d19 38%, #020b16);
+}
+
+.cabecalho, .acoes, #menu, .botao, .chamadas { display: flex; align-items: center; }
+.cabecalho {
+  position: relative;
+  z-index: 2;
+  height: 6.75rem;
+  padding: 0 5.15% 0 8.95%;
+  background: radial-gradient(ellipse at 28% 118%, #372312, transparent 22%), #020d19;
+  border-bottom: 1px solid #473629;
+  border-bottom-right-radius: 2.4rem;
+  font-size: 1.08rem;
+}
+
+.arco {
+  pointer-events: none;
+  position: absolute;
+  width: 45.625rem;
+  left: 0;
+  top: 0;
+  filter: drop-shadow(0 .05rem .5rem #f8943180);
+}
+
+.marca { width: 17.45rem; position: relative; filter: drop-shadow(0 .1rem .18rem #0009); }
+.marca text { font: 32px "Times New Roman", serif; letter-spacing: 1.3px; }
+.marca image { filter: saturate(1.55); }
+.alternar-menu { display: none; }
+#menu { gap: 2.84rem; margin-left: auto; }
+#menu a { position: relative; padding: .8rem 0; }
+#menu a[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto -.36rem 0;
+  height: .34rem;
+  border-radius: 1rem;
+  background: linear-gradient(90deg, #ff5917, #e84111, #fe591b);
+}
+
+#menu a:hover { color: var(--dourado); }
+.acoes { position: relative; gap: 1.35rem; margin-left: 3.85rem; }
+.botao {
+  justify-content: center;
+  gap: .68rem;
+  border-radius: 5rem;
+  border: 1px solid #bb751e;
+  font-weight: 620;
+  transition: box-shadow .2s, filter .2s;
+}
+
+.botao:hover { box-shadow: 0 0 1.3rem #eea3374d; filter: brightness(1.12); }
+.dourado {
+  color: #06090e;
+  border: none;
+  font-weight: 730;
+  background: linear-gradient(52deg, #cf8016, #fabb56 30%, #e57c1a 68%, #ffca60);
+  box-shadow: inset 0 0 0 1px #ffd163a6;
+}
+
+.acoes .botao { height: 3.125rem; font-size: 1.04rem; }
+.entrar { width: 6.94rem; gap: .43rem; font-weight: 500; border-color: #59412d; }
+.entrar svg { width: 1.13rem; height: 1.25rem; color: #f6a231; }
+.associar {
+  width: 12.15rem;
+  font-weight: 600;
+  background: linear-gradient(138deg, #f43a09 4%, #f5982b 39%, #ffbf54 64%, #cb791c);
+  box-shadow: inset 0 0 0 1px #fac35877, 0 .12rem 1rem #86beff47;
+}
+
+.destaque {
+  position: relative;
+  height: 37.625rem;
+  isolation: isolate;
+}
+
+.destaque::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 12% 43% at -2% 51%, #58331d, transparent 93%),
+    radial-gradient(ellipse 12% 50% at 50% 44%, #472d18, #191511a8 55%, transparent),
+    linear-gradient(105deg, #07111b, #020b15 29%, #0e0d0d 46%, #140e0b);
+  clip-path: url(#limite-destaque);
+}
+
+.apresentacao {
+  position: relative;
+  z-index: 1;
+  padding-top: 4.44rem;
+  margin-left: 9.92%;
+  width: 41.6rem;
+}
+
+h1, h2 {
+  font: italic 695 4.625rem/4.625rem Montserrat, sans-serif;
+  letter-spacing: -.053em;
+  filter: drop-shadow(0 .1rem .12rem #0009);
+}
+
+em, .preco strong {
+  color: #f9b038;
+  background: var(--letras);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+h1 { margin-left: -.026em; letter-spacing: -.057em; }
+h1 em {
+  display: block;
+  width: fit-content;
+  font-size: 1.083em;
+  padding: 0 .09em .15em .035em;
+  margin: 0 0 -.15em -.035em;
+}
+.apresentacao p {
+  margin-top: 1.57rem;
+  font-size: 1.565rem;
+  line-height: 1.875rem;
+  letter-spacing: -.013em;
+  font-weight: 380;
+  max-width: 37.9rem;
+}
+
+.chamadas { margin-top: 1.68rem; gap: 2.5rem; font-size: 1.34rem; letter-spacing: -.025em; }
+.chamadas a { width: 13.06rem; height: 3.69rem; font-weight: 570; }
+.chamadas .dourado { width: 20.5rem; font-weight: 690; }
+.chamadas svg { width: 1.5rem; height: 1.25rem; }
+.atividades {
+  display: flex;
+  font-size: 1.125rem;
+  font-weight: 560;
+  letter-spacing: -.02em;
+  line-height: 1.4rem;
+  margin-top: 1.8rem;
+  margin-left: -.84rem;
+}
+
+.atividades li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: .44rem;
+  width: 8.27rem;
+}
+
+.atividades li:first-child { width: 8.62rem; flex: none; }
+.atividades li:last-child { width: 9.4rem; }
+.atividades li + li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .2rem;
+  height: 3.8rem;
+  border-left: 1px solid #483729;
+}
+
+.atividades svg { width: 3rem; height: 2.25rem; color: var(--dourado); }
+.curva {
+  position: absolute;
+  left: 0;
+  bottom: -.1rem;
+  width: 56.6875rem;
+  pointer-events: none;
+}
+
+/* Janela da fotografia na referência: x=816, y=108, largura=856, altura=630. */
+.academia {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 53.5rem;
+  aspect-ratio: 856 / 630;
+  container-type: inline-size;
+}
+
+.academia::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("Homepage HealthClub em Dourado e Marinho.png") right 34.7267% / 195.3271% auto no-repeat;
+  mask-image: linear-gradient(90deg, transparent, #000 7%), linear-gradient(#000 96%, transparent);
+  mask-composite: intersect;
+}
+
+.preco {
+  position: absolute;
+  top: 44.2%;
+  left: 76.8%;
+  transform: translate(-50%, -50%);
+  width: 30.1%;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #100b06 38%, #201205 58%, #6d390ba6 72%, transparent);
+  font-size: 2.72cqw;
+  letter-spacing: -.02em;
+}
+
+.preco strong {
+  font-size: 6.64cqw;
+  line-height: 1.19;
+  font-weight: 710;
+  letter-spacing: -.035em;
+  --letras: linear-gradient(140deg,#ef9a22, #ffce6d 36%, #e88c13 84%, #ffc450);
+}
+
+.preco small { font-size: .64em; }
+.preco span:last-child { color: #ffb335; }
+.preco:hover, .preco:target { box-shadow: 0 0 2rem #ffb43a88; }
+.beneficios { position: relative; margin: 0 7.85% 0 8.55%; padding-bottom: 3.4rem; }
+h2 { margin-left: .32rem; font-size: 2.74rem; line-height: 3.3rem; letter-spacing: -.055em; }
+.beneficios ul {
+  display: grid;
+  grid-template-columns: 1fr .991fr .985fr 1.01fr;
+  gap: 1.35rem;
+  margin-top: 1.2rem;
+}
+
+.beneficios li {
+  display: flex;
+  align-items: center;
+  padding: .9rem 0 .9rem 1.16rem;
+  min-height: 6.5rem;
+  gap: 1.04rem;
+  border: 1px solid #47382e;
+  border-radius: 1.1rem;
+  background: linear-gradient(118deg, #231e1a52, #0b1520aa 47%, #13191eb5);
+  font-size: 1.18rem;
+  line-height: 1.32;
+  font-weight: 460;
+  letter-spacing: -.022em;
+}
+
+.beneficios strong { display: block; font-weight: 640; }
+.beneficios span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at top, #35220c, #181106 70%);
+  color: #ffb545;
+  --traco: 3;
+}
+
+.beneficios svg { width: 3.4rem; height: 2.5rem; }
+.beneficios li:target { border-color: var(--dourado); }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+@media (max-width: 1100px) {
+  html { font-size: 100%; }
+  .cabecalho { height: 5.4rem; padding: 0 4.5%; border-radius: 0; }
+  .arco { width: 35rem; }
+  .marca { width: 13rem; }
+  .acoes { margin-left: auto; gap: 1rem; }
+  .acoes .botao { height: 2.75rem; font-size: 1rem; }
+  .alternar-menu {
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    color: var(--dourado);
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-left: .75rem;
+    background: none;
+    border: 0;
+    order: 1;
+  }
+
+  #menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 4%;
+    flex-direction: column;
+    align-items: stretch;
+    width: min(18rem, 90%);
+    gap: 0;
+    background: #06121f;
+    padding: 1rem 1.7rem;
+    border: 1px solid #634928;
+    border-radius: 1rem;
+    box-shadow: 0 1rem 3rem #0009;
+  }
+
+  #menu a[aria-current]::after { inset: 25% auto 25% -.8rem; height: auto; width: .22rem; }
+  .alternar-menu[aria-expanded="true"] + #menu { display: flex; }
+  .destaque {
+    display: grid;
+    grid-template-columns: 48% 52%;
+    height: auto;
+    align-items: center;
+  }
+
+  .destaque::before { clip-path: none; mask-image: linear-gradient(#000 60%, transparent); }
+  .curva { display: none; }
+  .apresentacao { display: contents; }
+  .apresentacao > :not(.atividades) { margin-left: 4.5vw; }
+  h1 { font-size: 4.86vw; line-height: 1.03; margin-top: 2.2rem; }
+  .apresentacao p { font-size: max(1rem, 1.92vw); line-height: 1.28; margin-top: 1.15rem; }
+  .chamadas { font-size: 1.69vw; gap: 3%; margin: 1.35rem 0; }
+  .chamadas .botao { width: 37%; min-height: 2.8rem; height: 5.1vw; gap: .3rem; }
+  .chamadas .dourado { width: 60%; }
+  .chamadas svg { width: 1.1em; }
+  .academia { grid-area: 1 / 2 / 4; position: relative; align-self: start; width: 100%; }
+  .atividades { grid-column: 1 / -1; margin: 1.6rem 4%; }
+  .atividades li, .atividades li:first-child, .atividades li:last-child { width: auto; flex: 1; }
+  .beneficios { margin: 1.7rem 4.5% 0; }
+  h2 { font-size: 2.35rem; margin: 0; line-height: 1.14; }
+  .beneficios ul { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .beneficios li { font-size: 1.1rem; padding: .85rem; }
+}
+
+@media (max-width: 760px) {
+  .cabecalho { height: 4.5rem; }
+  .marca { width: min(44%, 11rem); }
+  .arco { width: min(72vw, 23rem); height: 5.9rem; }
+  .associar { display: none; }
+  .entrar { width: 5.65rem; background: #020d19; }
+  .alternar-menu { margin-left: .25rem; }
+  .destaque { display: flex; flex-direction: column; text-align: center; }
+  .academia { order: -1; width: min(100%, 34rem); align-self: center; }
+  .academia::before { mask-image: linear-gradient(#000 91%, transparent); }
+  .preco { font-size: 3.15cqw; }
+  .preco strong { font-size: 7cqw; }
+  .apresentacao > :not(.atividades) { margin-left: 0; }
+  h1 { margin-top: .55rem; font-size: min(10vw, 3.4rem); }
+  h1 em { margin-inline: auto; }
+  .apresentacao p { width: 92%; max-width: 29rem; font-size: 1.06rem; line-height: 1.4; }
+  .chamadas { font-size: 1rem; flex-wrap: wrap; gap: .72rem; width: 92%; justify-content: center; }
+  .chamadas .botao { width: auto; padding: 0 1.4rem; min-height: 3rem; }
+  .chamadas .dourado { gap: .7rem; }
+  .atividades { width: 96%; max-width: 34rem; font-size: min(3.05vw, 1rem); margin: .8rem auto 1.6rem; }
+  .atividades li { gap: .28rem; }
+  .atividades li:first-child { flex-grow: 1.23; }
+  .atividades li:last-child { flex-grow: 1.38; }
+  .atividades li + li::before { height: 90%; }
+  .atividades svg { width: 2.65em; height: 2em; }
+  .beneficios { width: 91%; max-width: 34rem; margin: 1rem auto 0; }
+  h2 { font-size: min(7.4vw, 2.3rem); text-align: center; }
+  .beneficios ul { grid-template-columns: 1fr; gap: .7rem; }
+  .beneficios li { min-height: 5.5rem; font-size: min(4.6vw, 1.08rem); gap: .9rem; }
+  .beneficios span { width: 3.7rem; height: 3.7rem; }
+  .beneficios svg { width: 2.8rem; height: 2.1rem; }
+}
+
+@media (max-width: 480px) {
+  .chamadas .botao { width: 100%; max-width: 21rem; }
+}

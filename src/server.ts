@@ -16,8 +16,8 @@ aplicacao.use(
       directives: {
         defaultSrc: ["'self'"],
         scriptSrc: ["'self'", 'https://sdk.mercadopago.com'],
-        styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
-        fontSrc: ['https://fonts.gstatic.com'],
+        styleSrc: ["'self'", "'unsafe-inline'"],
+        fontSrc: ["'self'"],
         imgSrc: ["'self'", 'data:'],
         connectSrc: ["'self'", 'https://api.mercadopago.com'],
         frameSrc: ['https://*.mercadopago.com'],

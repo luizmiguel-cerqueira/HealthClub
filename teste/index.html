@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#020d19">
+  <title>HealthClub — Treine no ritmo do seu plantão</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body id="inicio">
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0">
+    <symbol id="icone-halteres" viewBox="0 0 48 36">
+      <g fill="none" stroke="currentColor" stroke-width="var(--traco,2.4)" stroke-linejoin="round">
+        <path d="M14.5 19.5h19M8 14H5a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 5 25h3m32-11h3a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 43 25h-3"/>
+        <path d="M8 12q0-1.5 1.5-2.2l2.5-1.2q2.5-1 2.5 1.5v18.8q0 2.5-2.5 1.5l-2.5-1.2Q8 28.5 8 27zM40 12q0-1.5-1.5-2.2L36 8.6q-2.5-1-2.5 1.5v18.8q0 2.5 2.5 1.5l2.5-1.2Q40 28.5 40 27z"/>
+      </g>
+    </symbol>
+    <symbol id="icone-estudos" viewBox="0 0 48 36">
+      <g fill="none" stroke="currentColor" stroke-width="var(--traco,2.5)" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M3.5 12.5 24 3l20.5 9.5L24 22zM11 16v13q13 9 26 0V16M42 14v8"/>
+        <circle cx="42" cy="26" r=".8"/>
+      </g>
+    </symbol>
+    <symbol id="icone-pilates" viewBox="0 0 48 36">
+      <g fill="none" stroke="currentColor" stroke-width="var(--traco,2.2)" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="26" cy="14" r="7.6"/>
+        <path d="M27.5 6.5C36-2 46.5 5.5 43.5 17 42 23 35 30 23 33.5H10a6.5 6.5 0 0 1 0-13c6.5 0 10 2.5 14-1M11 20.5q7 1.5 7 9M23 33.5h16a5.5 5.5 0 0 0 2.5-10.4"/>
+      </g>
+    </symbol>
+    <symbol id="icone-ioga" viewBox="0 0 48 36">
+      <g fill="none" stroke="currentColor" stroke-width="var(--traco,2.4)" stroke-linejoin="round">
+        <path d="M24 2C13 13 14 24 24 33 34 24 35 13 24 2ZM16.5 20q-6-4-15-2C4 31 13 35.5 24 33c11 2.5 20-2 22.5-15q-9-2-15 2M8 17V9l9.5 3.5M40 17V9l-9.5 3.5"/>
+      </g>
+    </symbol>
+    <symbol id="icone-comunidade" viewBox="0 0 48 36">
+      <g fill="none" stroke="currentColor" stroke-width="var(--traco,2.5)" stroke-linecap="round">
+        <ellipse cx="24" cy="9.5" rx="6.5" ry="7"/>
+        <path d="M12 33.5Q12 20 24 20t12 13.5zM14 10a4.4 4.4 0 1 0 .5 6M34 10a4.4 4.4 0 1 1-.5 6M12 22Q3 21 3 32h5.5M36 22q9-1 9 10h-5.5"/>
+      </g>
+    </symbol>
+    <symbol id="icone-percentual" viewBox="0 0 42 40">
+      <g fill="none" stroke="currentColor" stroke-width="4.5">
+        <circle cx="10" cy="11" r="6"/>
+        <circle cx="32" cy="29" r="6"/>
+      </g>
+      <path fill="currentColor" d="M29 3h5L12 37H7z"/>
+    </symbol>
+    <symbol id="icone-usuario" viewBox="0 0 18 20">
+      <g fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="9" cy="5.5" r="3.6"/>
+        <path d="M1.8 17.8c0-7.9 14.4-7.9 14.4 0z"/>
+      </g>
+    </symbol>
+    <symbol id="icone-seta" viewBox="0 0 24 20">
+      <path d="M1 10h20.5M12.5 1.5 21 10l-8.5 8.5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+    </symbol>
+  </svg>
+  <header class="cabecalho">
+    <svg class="arco" viewBox="0 0 730 158" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="ouro">
+          <stop stop-color="#633611"/>
+          <stop offset=".17" stop-color="#be6717"/>
+          <stop offset=".34" stop-color="#ffc755"/>
+          <stop offset=".44" stop-color="#fff"/>
+          <stop offset=".56" stop-color="#ffd16c"/>
+          <stop offset=".76" stop-color="#e88816"/>
+          <stop offset=".92" stop-color="#fff"/>
+          <stop offset="1" stop-color="#ffbd40"/>
+        </linearGradient>
+        <radialGradient id="luz" gradientUnits="userSpaceOnUse" cx="660" cy="27" r="175" gradientTransform="translate(0 11) scale(1 .59)">
+          <stop stop-color="#ffdb96"/>
+          <stop offset=".27" stop-color="#f3ad54"/>
+          <stop offset=".56" stop-color="#7c5536"/>
+          <stop offset="1" stop-color="#251d1a" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="marinho" x2="0" y2="1">
+          <stop stop-color="#0c151f"/>
+          <stop offset=".55" stop-color="#181718"/>
+          <stop offset="1" stop-color="#3a2619"/>
+        </linearGradient>
+        <path id="onda" d="M-4 -4H729C573 17 555 75 388 110C262 139 126 135 -4 95Z"/>
+      </defs>
+      <use href="#onda" fill="url(#marinho)"/>
+      <use href="#onda" fill="url(#luz)"/>
+      <path fill="url(#ouro)" d="M-4 94C126 135 262 136 388 106C550 70 581 12 729 -4C573 19 562 71 391 111C266 142 106 134 -4 96Z"/>
+    </svg>
+    <a class="marca" href="#inicio" aria-label="HealthClub — início">
+      <svg viewBox="0 0 279 74" aria-hidden="true">
+        <svg viewBox="217 268 430 530" width="62" height="74">
+          <image href="../public/imagens/HealthClub.svg" x="56" y="264" width="738" height="680"/>
+        </svg>
+        <text x="70" y="53" textLength="208" lengthAdjust="spacingAndGlyphs" fill="#fff">
+          <tspan fill="#f4ad43">HEALTH</tspan><tspan>CLUB</tspan>
+        </text>
+      </svg>
+    </a>
+    <button type="button" class="alternar-menu" aria-controls="menu" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+        <path d="M2 5h20M2 12h20M2 19h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <nav id="menu" aria-label="Principal">
+      <a href="#inicio" aria-current="location">Início</a>
+      <a href="#planos">Planos</a>
+      <a href="#academias">Academias</a>
+      <a href="#beneficios">Benefícios</a>
+      <a href="#comunidade">Comunidade</a>
+    </nav>
+    <div class="acoes">
+      <a class="botao entrar" href="conta.html#entrar">
+        <svg aria-hidden="true"><use href="#icone-usuario"/></svg>Entrar
+      </a>
+      <a class="botao dourado associar" href="conta.html#cadastro">Quero me associar</a>
+    </div>
+  </header>
+  <main>
+    <section class="destaque" aria-labelledby="titulo">
+      <div class="apresentacao">
+        <h1 id="titulo">Treine no ritmo do <em>seu plantão.</em></h1>
+        <p>Academias pela TotalPass, condições especiais na
+          InstruHealth Academy e uma comunidade de quem
+          trabalha na saúde, em uma só assinatura.</p>
+        <div class="chamadas">
+          <a class="botao dourado" href="conta.html#cadastro">
+            Quero entrar no clube <svg aria-hidden="true"><use href="#icone-seta"/></svg>
+          </a>
+          <a class="botao" href="conta.html#entrar">Já tenho conta</a>
+        </div>
+        <ul class="atividades">
+          <li><svg aria-hidden="true"><use href="#icone-halteres"/></svg>Academias</li>
+          <li><svg aria-hidden="true"><use href="#icone-estudos"/></svg>Estudos</li>
+          <li><svg aria-hidden="true"><use href="#icone-pilates"/></svg>Pilates</li>
+          <li><svg aria-hidden="true"><use href="#icone-ioga"/></svg>Yoga</li>
+          <li><svg aria-hidden="true"><use href="#icone-comunidade"/></svg>Comunidade</li>
+        </ul>
+      </div>
+      <div class="academia">
+        <a id="planos" class="preco" href="conta.html#cadastro" aria-label="Associar por R$ 69,90 por mês">
+          <span>por apenas</span>
+          <strong><small>R$</small> 69,90</strong>
+          <span>por mês</span>
+        </a>
+      </div>
+      <svg class="curva" viewBox="0 0 907 85" aria-hidden="true">
+        <defs>
+          <clipPath id="limite-destaque" clipPathUnits="objectBoundingBox">
+            <path d="M0 0H1V1H.55C.229 .92 .078 .832 0 .904Z"/>
+          </clipPath>
+          <linearGradient id="borda">
+            <stop stop-color="#363434"/>
+            <stop offset=".35" stop-color="#574336"/>
+            <stop offset=".85" stop-color="#362d29"/>
+            <stop offset="1" stop-color="#362d29" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M-2 25C130 -18 383 35 908 78" fill="none" stroke="url(#borda)" stroke-width="3.5"/>
+      </svg>
+    </section>
+    <section class="beneficios" id="beneficios" aria-labelledby="titulo-beneficios">
+      <h2 id="titulo-beneficios">O que você leva no <em>clube</em></h2>
+      <ul>
+        <li id="academias">
+          <span><svg aria-hidden="true"><use href="#icone-halteres"/></svg></span>
+          <p>Acesso a academias <strong>TotalPass</strong></p>
+        </li>
+        <li>
+          <span><svg aria-hidden="true"><use href="#icone-estudos"/></svg></span>
+          <p>Cursos e conteúdos <strong>InstruHealth Academy</strong></p>
+        </li>
+        <li>
+          <span><svg aria-hidden="true"><use href="#icone-percentual"/></svg></span>
+          <p>Condições especiais<br>com parceiros</p>
+        </li>
+        <li id="comunidade">
+          <span><svg aria-hidden="true"><use href="#icone-comunidade"/></svg></span>
+          <p>Networking com <strong>profissionais da saúde</strong></p>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <script>
+    const botaoMenu = document.querySelector('.alternar-menu');
+    const menu = document.querySelector('#menu');
+
+    function mostrarMenu(aberto) {
+      botaoMenu.setAttribute('aria-expanded', String(aberto));
+    }
+
+    botaoMenu.addEventListener('click', () => mostrarMenu(botaoMenu.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('click', evento => {
+      if (!botaoMenu.contains(evento.target)) mostrarMenu(false);
+    });
+    document.addEventListener('keydown', evento => {
+      if (evento.key === 'Escape' && botaoMenu.getAttribute('aria-expanded') === 'true') {
+        mostrarMenu(false);
+        botaoMenu.focus();
+      }
+    });
+    function atualizarNavegacao() {
+      for (const link of menu.querySelectorAll('a')) {
+        if (link.hash === (location.hash || '#inicio')) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    window.addEventListener('hashchange', atualizarNavegacao);
+    atualizarNavegacao();
+  </script>
+</body>
+</html>
