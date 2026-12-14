@@ -1,6 +1,8 @@
-# HealthClub — ponto de retomada de 13/12/2026
+# HealthClub — ponto de retomada de 14/12/2026
 
-O último trabalho concluído foi a consolidação do esquema em português. O comando `npm run db:init` cria a estrutura e `npm run db:dados` cadastra o plano separadamente. A próxima tarefa ainda não foi escolhida.
+A interface principal está em `public/`. A home usa o novo visual e aponta para `conta.html` (acesso e pagamento simulados). O painel em `admin.html` também usa dados fictícios. O checkout com cartão integrado ao Mercado Pago fica em `assinar.html`, acessível pelo rodapé. O script do menu está em `inicio.js` para respeitar a política de segurança do servidor.
+
+O comando `npm run db:init` cria a estrutura e `npm run db:dados` cadastra o plano separadamente.
 
 ## Ambiente local
 

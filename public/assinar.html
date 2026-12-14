@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#020d19">
+  <link rel="icon" type="image/svg+xml" href="imagens/HealthClub.svg">
+  <title>Assinatura mensal | HealthClub</title>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="conta.css">
+  <link rel="stylesheet" href="assinar.css">
+  <script src="https://sdk.mercadopago.com/js/v2" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="cabecalho">
+    <svg class="arco" viewBox="0 0 730 158" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="ouro">
+          <stop stop-color="#633611"/>
+          <stop offset=".17" stop-color="#be6717"/>
+          <stop offset=".34" stop-color="#ffc755"/>
+          <stop offset=".44" stop-color="#fff"/>
+          <stop offset=".56" stop-color="#ffd16c"/>
+          <stop offset=".76" stop-color="#e88816"/>
+          <stop offset=".92" stop-color="#fff"/>
+          <stop offset="1" stop-color="#ffbd40"/>
+        </linearGradient>
+        <radialGradient id="luz" gradientUnits="userSpaceOnUse" cx="660" cy="27" r="175" gradientTransform="translate(0 11) scale(1 .59)">
+          <stop stop-color="#ffdb96"/>
+          <stop offset=".27" stop-color="#f3ad54"/>
+          <stop offset=".56" stop-color="#7c5536"/>
+          <stop offset="1" stop-color="#251d1a" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="marinho" x2="0" y2="1">
+          <stop stop-color="#0c151f"/>
+          <stop offset=".55" stop-color="#181718"/>
+          <stop offset="1" stop-color="#3a2619"/>
+        </linearGradient>
+        <path id="onda" d="M-4 -4H729C573 17 555 75 388 110C262 139 126 135 -4 95Z"/>
+      </defs>
+      <use href="#onda" fill="url(#marinho)"/>
+      <use href="#onda" fill="url(#luz)"/>
+      <path fill="url(#ouro)" d="M-4 94C126 135 262 136 388 106C550 70 581 12 729 -4C573 19 562 71 391 111C266 142 106 134 -4 96Z"/>
+    </svg>
+    <a class="marca" href="index.html" aria-label="HealthClub — início">
+      <svg viewBox="0 0 279 74" aria-hidden="true">
+        <svg viewBox="217 268 430 530" width="62" height="74">
+          <image href="imagens/HealthClub.svg" x="56" y="264" width="738" height="680"/>
+        </svg>
+        <text x="70" y="53" textLength="208" lengthAdjust="spacingAndGlyphs" fill="#fff">
+          <tspan fill="#f4ad43">HEALTH</tspan><tspan>CLUB</tspan>
+        </text>
+      </svg>
+    </a>
+    <a class="inicio" href="index.html">
+      <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg> Voltar ao início
+    </a>
+  </header>
+  <main>
+    <section id="areaAssinatura">
+      <h1 id="assinar">Assinatura <em>mensal</em></h1>
+      <p class="apoio">Pagamento recorrente com cartão de crédito pelo Mercado Pago.</p>
+      <form id="formulario" class="colunas" novalidate>
+        <div class="escolha">
+          <h2>Seus dados</h2>
+          <div class="campos">
+            <label class="inteiro">Nome completo<input type="text" id="nome" autocomplete="name" aria-describedby="erro-nome"><span id="erro-nome" class="msg" data-for="nome"></span></label>
+            <label>CPF<input type="text" id="cpf" inputmode="numeric" placeholder="000.000.000-00" maxlength="14" aria-describedby="erro-cpf"><span id="erro-cpf" class="msg" data-for="cpf"></span></label>
+            <label>Data de nascimento<input type="date" id="dataNascimento" aria-describedby="erro-dataNascimento"><span id="erro-dataNascimento" class="msg" data-for="dataNascimento"></span></label>
+            <label>E-mail<input type="email" id="email" autocomplete="email" aria-describedby="erro-email"><span id="erro-email" class="msg" data-for="email"></span></label>
+            <label>WhatsApp com DDD<input type="tel" id="telefone" inputmode="tel" placeholder="(21) 99999-9999" maxlength="15" aria-describedby="erro-telefone"><span id="erro-telefone" class="msg" data-for="telefone"></span></label>
+          </div>
+          <h2>Cartão de crédito</h2>
+          <div id="dadosCartao" class="campos">
+            <label class="inteiro">Número do cartão<input type="text" id="numeroCartao" inputmode="numeric" placeholder="0000 0000 0000 0000" maxlength="19" autocomplete="cc-number" aria-describedby="erro-numeroCartao"><span id="erro-numeroCartao" class="msg" data-for="numeroCartao"></span></label>
+            <label class="inteiro">Nome impresso no cartão<input type="text" id="nomeCartao" autocomplete="cc-name" aria-describedby="erro-nomeCartao"><span id="erro-nomeCartao" class="msg" data-for="nomeCartao"></span></label>
+            <label>Validade<input type="text" id="validadeCartao" inputmode="numeric" placeholder="MM/AA" maxlength="5" autocomplete="cc-exp" aria-describedby="erro-validadeCartao"><span id="erro-validadeCartao" class="msg" data-for="validadeCartao"></span></label>
+            <label>Código de segurança<input type="text" id="codigoSeguranca" inputmode="numeric" placeholder="123" maxlength="4" autocomplete="cc-csc" aria-describedby="erro-codigoSeguranca"><span id="erro-codigoSeguranca" class="msg" data-for="codigoSeguranca"></span></label>
+          </div>
+          <label class="aceite">
+            <input type="checkbox" id="aceite" aria-describedby="erro-aceite">
+            <span>Li e aceito os <a href="termos.html" target="_blank" rel="noopener">Termos de Uso</a>
+              e a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
+          </label>
+          <span class="msg" id="erro-aceite" data-for="aceite"></span>
+        </div>
+        <aside class="resumo">
+          <h2>Resumo da assinatura</h2>
+          <h3>HealthClub Mensal</h3>
+          <ul>
+            <li>Acesso às academias TotalPass</li>
+            <li>Descontos na InstruHealth Academy</li>
+            <li>Comunidade no WhatsApp</li>
+            <li>Número da sorte para campanhas</li>
+          </ul>
+          <div class="total"><span>Total mensal</span><strong>R$ 69,90</strong></div>
+          <button class="botao dourado" type="submit" id="pagar" disabled>Assinar por R$ 69,90/mês</button>
+          <p id="erroGeral" role="alert"></p>
+          <noscript>Ative o JavaScript para assinar.</noscript>
+          <a class="alternar" href="#faq">Perguntas frequentes</a>
+        </aside>
+      </form>
+    </section>
+    <section class="resumo agradecimento" id="agradecimento" tabindex="-1">
+      <h2>Bem-vindo(a) ao HealthClub, <span id="primeiroNome"></span>!</h2>
+      <p class="apoio">Pagamento aprovado. Você receberá a confirmação por e-mail e WhatsApp.</p>
+      <div class="numeroSorte total">Seu número da sorte <b id="numeroSorte"></b></div>
+      <a class="botao dourado" id="grupoWhatsapp" href="#">Entrar na comunidade no WhatsApp</a>
+    </section>
+    <section id="como">
+      <h2>Como funciona</h2>
+      <ol>
+        <li>Preencha seus dados e confira os termos.</li>
+        <li>Autorize a assinatura de R$ 69,90 por mês com cartão de crédito.</li>
+        <li>Após a ativação, você recebe as orientações de acesso à comunidade e à TotalPass.</li>
+      </ol>
+    </section>
+    <section id="faq">
+      <h2>Perguntas frequentes</h2>
+      <details><summary>Em quanto tempo meu acesso à TotalPass é liberado?</summary><p>Depois da aprovação do pagamento, a liberação acontece em até 24 horas úteis. Esse prazo será confirmado conforme o contrato da InstruHealth com a TotalPass.</p></details>
+      <details><summary>Posso cancelar quando quiser?</summary><p>Sim. Não há fidelidade. Ao cancelar ou se o pagamento falhar, o benefício é encerrado no ciclo seguinte.</p></details>
+      <details><summary>Meus dados estão seguros?</summary><p>Usamos seus dados apenas para ativar a assinatura e o benefício, em conformidade com a LGPD. Os dados do cartão são tratados diretamente pelo Mercado Pago.</p></details>
+      <details><summary>Quem pode participar?</summary><p>Enfermeiros, técnicos de enfermagem, instrumentadores cirúrgicos e outros profissionais da saúde.</p></details>
+      <details><summary>Como funcionam as campanhas com prêmios?</summary><p>Cada membro em dia recebe um número da sorte. As regras de cada campanha são publicadas em regulamento próprio, seguindo a legislação vigente.</p></details>
+    </section>
+  </main>
+</body>
+</html>

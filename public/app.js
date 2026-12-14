@@ -4,6 +4,12 @@
   var apenasDigitos=function(texto){return texto.replace(/\D/g,'')};
   var formaPagamento='cartao';
 
+  if (location.protocol === 'file:') {
+    for (const campo of $('formulario').elements) campo.disabled = true;
+    $('erroGeral').textContent = 'Abra o site pelo servidor do HealthClub para usar o Mercado Pago.';
+    return;
+  }
+
   function cpfValido(valor){
     var numeros=apenasDigitos(valor); if(numeros.length!==11||/^(\d)\1+$/.test(numeros))return false;
     for(var posicao=9;posicao<11;posicao++){var soma=0;for(var i=0;i<posicao;i++)soma+=numeros[i]*(posicao+1-i);var verificador=(soma*10)%11%10;if(verificador!=numeros[posicao])return false}
@@ -75,4 +81,5 @@
     }
   });
 
-  })();
+  $('pagar').disabled = false;
+})();
