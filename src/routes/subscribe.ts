@@ -1,19 +1,16 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { configuracao } from '../config';
-import { apenasDigitos, cpfValido } from '../cpf';
+import { dadosCliente } from '../cliente';
+import { lerSessao } from '../sessao';
 import { banco } from '../db';
 import { criarAssinatura } from '../services/mercadopago';
 import { aplicarSituacao, mapearSituacaoMp } from '../subscribers';
 
-const esquema = z.object({
-  nome: z.string().trim().min(5).refine((valor) => valor.split(/\s+/).length >= 2, 'Informe nome e sobrenome.'),
-  cpf: z.string().transform(apenasDigitos).refine(cpfValido, 'CPF inválido.'),
-  dataNascimento: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Data de nascimento inválida.'),
-  email: z.string().trim().email('E-mail inválido.'),
-  telefone: z.string().transform(apenasDigitos).refine((valor) => valor.length >= 10 && valor.length <= 13, 'Telefone inválido.'),
-  aceite: z.literal(true, 'É preciso aceitar os termos.'),
-  tokenCartao: z.string().min(10),
+const esquema = dadosCliente.extend({
+  tokenCartao: z.string().min(10).max(512),
+  // O checkout anterior enviava o plano fixo sem um campo de preço.
+  valorAnunciado: z.number().positive().default(69.90),
 });
 
 export const rotasAssinatura = Router();
@@ -30,19 +27,30 @@ rotasAssinatura.post('/', async (requisicao, resposta) => {
   let valor: number;
   try {
     await conexao.query('BEGIN');
-    const cadastro = await conexao.query(
-      `INSERT INTO clientes (nome, cpf, data_nascimento, email, telefone, data_aceite_termos, versao_termos)
-       VALUES ($1,$2,$3,$4,$5,now(),$6)
-       ON CONFLICT (cpf) DO UPDATE SET nome = $1, data_nascimento = $3, email = $4, telefone = $5,
-         data_aceite_termos = now(), versao_termos = $6, data_atualizacao = now()
-       RETURNING id_cliente`,
-      [dados.nome, dados.cpf, dados.dataNascimento, dados.email, dados.telefone, configuracao.versaoTermos],
-    );
+    const hash = lerSessao(requisicao);
+    const cadastro = hash
+      ? await conexao.query(
+        `UPDATE clientes SET data_aceite_termos = now(), versao_termos = $4, data_atualizacao = now()
+           WHERE sessao_hash = $1 AND sessao_expira_em > now() AND cpf = $2 AND lower(email) = $3
+           RETURNING id_cliente`,
+        [hash, dados.cpf, dados.email, configuracao.versaoTermos],
+      )
+      : await conexao.query(
+        `INSERT INTO clientes (nome, cpf, data_nascimento, email, telefone, data_aceite_termos, versao_termos)
+           SELECT $1, $2, $3, $4, $5, now(), $6
+           WHERE NOT EXISTS (SELECT FROM clientes WHERE lower(email) = $4)
+           ON CONFLICT (cpf) DO NOTHING RETURNING id_cliente`,
+        [dados.nome, dados.cpf, dados.dataNascimento, dados.email, dados.telefone, configuracao.versaoTermos],
+      );
+    if (!cadastro.rowCount) {
+      await conexao.query('ROLLBACK');
+      return resposta.status(409).json({ erro: 'Entre na conta correspondente ao CPF e ao e-mail para assinar.' });
+    }
     const contrato = await conexao.query(
       `INSERT INTO assinaturas (id_cliente, id_plano, valor_contratado)
        SELECT $1, id_plano, valor FROM planos
-       WHERE nome = 'HealthClub Mensal' AND ativo AND periodicidade = 'mensal' AND valor = 69.90
-       RETURNING id_assinatura, valor_contratado`, [cadastro.rows[0].id_cliente],
+       WHERE nome = 'HealthClub Mensal' AND ativo AND periodicidade = 'mensal' AND valor = $2
+       RETURNING id_assinatura, valor_contratado`, [cadastro.rows[0].id_cliente, dados.valorAnunciado],
     );
     if (!contrato.rowCount) {
       await conexao.query('ROLLBACK');
@@ -77,6 +85,6 @@ rotasAssinatura.post('/', async (requisicao, resposta) => {
     ok: true,
     situacao: assinante?.situacao ?? 'pendente',
     numeroSorte: assinante?.numero_sorte ?? null,
-    urlWhatsapp: configuracao.urlGrupoWhatsapp,
+    urlWhatsapp: assinante?.situacao === 'ativa' ? configuracao.urlGrupoWhatsapp : '',
   });
 });

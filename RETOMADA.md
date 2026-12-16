@@ -1,24 +1,22 @@
-# HealthClub — ponto de retomada de 14/12/2026
-
-A interface principal está em `public/`. A home usa o novo visual e aponta para `conta.html` (acesso e pagamento simulados). O painel em `admin.html` também usa dados fictícios. O checkout com cartão integrado ao Mercado Pago fica em `assinar.html`, acessível pelo rodapé. O script do menu está em `inicio.js` para respeitar a política de segurança do servidor.
-
-O comando `npm run db:init` cria a estrutura e `npm run db:dados` cadastra o plano separadamente.
+# HealthClub — ponto de retomada de 15/12/2026
 
 ## Ambiente local
 
-- Node.js, TypeScript, Express 5 e PostgreSQL 19 em 127.0.0.1, porta 5433. Banco e usuário da aplicação chamados `healthclub`. O PostgreSQL 18 é outra instância. O Docker é opcional e usa outra porta.
-- A conexão fica em `URL_BANCO` no arquivo local `.env`. Preserve esse arquivo. O `.env.example` contém exemplos. As variáveis internas foram traduzidas para português. PORT, NODE_ENV e campos exigidos pelos provedores mantêm seus nomes.
-- Execute `npm run dev` para iniciar a aplicação local. Consulte `/health` na porta 3000. Não é preciso recriar o banco para retomar.
+- A aplicação original está em `HealthClub`. O [protótipo Unslop](https://github.com/luizmiguel-cerqueira/HealthClub-Unslop) fica em um repositório separado e usa dados fictícios.
+- O PostgreSQL 19 do Windows atende em `127.0.0.1:5432`, banco `healthclub`, esquema `public`. Preserve o arquivo local `.env`. O Docker é opcional e disputa a mesma porta.
+- Abra [o site local](http://localhost:3000/) com o servidor em execução. Para iniciá-lo, use `npm run dev` ou `npm run build` e `npm start`. Consulte `/health` para verificar a conexão.
+- O esquema do projeto já foi aplicado. `npm run db:init` atualiza a estrutura. `npm run db:dados` cadastra o plano oficial apenas se estiver ausente.
 
-## Estado verificado
+## Aplicação
 
-- O plano HealthClub Mensal de R$ 69,90 estava cadastrado. Os registros fictícios do teste inicial foram removidos. A verificação final encontrou zero clientes, pagamentos, tarefas e notificações.
-- [MODELO_DADOS.md](MODELO_DADOS.md) descreve clientes, planos, assinaturas, pagamentos, historico_assinaturas, notificacoes_recebidas, fila_integracao, campanhas e numeros_sorte. Consulte também [db/schema.sql](db/schema.sql), [README.md](README.md), [IMPLEMENTACAO.md](IMPLEMENTACAO.md) e o briefing em PDF.
-- CPF único, uma assinatura ativa ou pendente por cliente, histórico por gatilho e número da sorte permanente. A autorização ativa a assinatura. A cobrança é registrada separadamente. O preço anunciado ainda é fixo na página e validado no servidor.
-- Compilação e sete testes unitários passaram. Um ensaio separado com serviços simulados verificou cadastro, ativação, cobrança repetida sem duplicação, cancelamento e fila. Para testes de integração, use um banco ou esquema isolado e confira o destino em todas as conexões.
+- As nove tabelas estão descritas em [MODELO_DADOS.md](MODELO_DADOS.md). A tabela `clientes` inclui proteção de senha e uma sessão por cliente. A nova interface usa as rotas descritas no [README](README.md).
+- O plano, o cadastro, o login, o histórico do titular e o painel administrativo usam o banco local. O painel é de consulta e exige `CHAVE_ADMIN`. O GitHub Pages não executa a API.
+- O checkout oferece Pix por mensalidade e cartão. A tabela `pagamentos` armazena a referência única da ordem e os campos de acompanhamento do Pix. O script `db/schema.sql` contém as alterações já aplicadas no banco local.
+- O ambiente local usa credenciais de teste do Mercado Pago. A confirmação via consulta direta funciona sem webhook. Uma ordem de teste no provedor teve o valor e a referência conferidos fora do PostgreSQL. O retorno passou de processamento a aprovação sem QR disponível nas duas consultas.
+- A validação local evitou gravações de clientes, contratos e pagamentos fictícios. O único dado inicial inserido foi o próprio plano do projeto.
 
 ## Próximos passos sugeridos
 
-1. Homologar o fluxo do Mercado Pago com credenciais de teste, incluindo recusas, reenvios e cancelamentos. Conferir datas de pagamento, próxima cobrança e forma de pagamento, que ainda podem ficar vazias.
+1. Conferir em ambiente autorizado o QR em espera, a expiração e a reabertura pela conta. Antes de receber em produção, preparar credenciais de produção, chave Pix na conta recebedora, HTTPS e webhook de Order conforme o README.
 2. Confirmar o processo da TotalPass. O modo CSV gera a lista e requer envio manual. A API depende do contrato do provedor. A estrutura de campanhas existe e a execução de sorteios está pendente.
 3. Preparar a futura implantação no Google Cloud Run com Cloud SQL para PostgreSQL. Ainda não houve implantação. Planejar credenciais distintas, armazenamento persistente dos CSVs e execução da fila, hoje acionada por um temporizador no servidor.

@@ -1,6 +1,6 @@
 # Modelo de dados do HealthClub
 
-O cadastro é único por CPF. Cada contratação cria uma assinatura com o valor do plano naquele momento. O banco impede duas assinaturas simultaneamente ativas ou pendentes para o mesmo cliente. O plano inicial HealthClub Mensal custa R$ 69,90. O servidor recusa a contratação se o valor divergir do anunciado na página.
+O cadastro é único por CPF. Cada contratação cria uma assinatura com o valor do plano naquele momento. O banco impede duas assinaturas simultaneamente ativas ou pendentes para o mesmo cliente. O plano inicial HealthClub Mensal custa R$ 69,90. A página consulta o preço no banco. O servidor confere o valor anunciado antes de contratar.
 
 ```mermaid
 erDiagram
@@ -24,7 +24,7 @@ erDiagram
 
 ## Instalação
 
-Defina `URL_BANCO` e execute `npm run db:init` para criar as nove tabelas vazias com `db/schema.sql`. O comando preserva os dados existentes. Para habilitar a contratação, execute `npm run db:dados` separadamente. O arquivo `db/dados_iniciais.sql` cadastra o plano HealthClub Mensal de R$ 69,90 sem sobrescrever um plano de mesmo nome.
+Defina `URL_BANCO` e execute `npm run db:init` para criar ou atualizar as nove tabelas com `db/schema.sql`. O comando preserva os dados existentes. Para habilitar a contratação, execute `npm run db:dados` separadamente. O arquivo `db/dados_iniciais.sql` cadastra o plano HealthClub Mensal de R$ 69,90 sem sobrescrever um plano de mesmo nome.
 
 ## Campos
 
@@ -42,6 +42,11 @@ Defina `URL_BANCO` e execute `npm run db:init` para criar as nove tabelas vazias
 | versao_termos | TEXT | Não | — |
 | data_cadastro | TIMESTAMPTZ | Sim | — |
 | data_atualizacao | TIMESTAMPTZ | Sim | — |
+| senha_hash | TEXT | Não | Sal aleatório e resultado da derivação scrypt |
+| sessao_hash | TEXT | Não | Hash SHA-256 do identificador de sessão |
+| sessao_expira_em | TIMESTAMPTZ | Não | Validade da sessão |
+
+O e-mail de login é único sem distinção de maiúsculas e minúsculas para clientes com senha. Cada login substitui a sessão anterior e o logout remove o hash e o prazo da sessão. O identificador original fica em um cookie HttpOnly no navegador.
 
 ### planos
 
@@ -87,6 +92,12 @@ Defina `URL_BANCO` e execute `npm run db:init` para criar as nove tabelas vazias
 | situacao | TEXT | Sim | — |
 | forma_pagamento | TEXT | Não | — |
 | motivo_recusa | TEXT | Não | — |
+| referencia_pix | UUID | Não | Referência única e chave de idempotência |
+| pix_expira_em | TIMESTAMPTZ | Não | Limite de validade do Pix |
+| pix_consultado_em | TIMESTAMPTZ | Não | Última consulta da ordem |
+| pix_teste | BOOLEAN | Sim | Isola cobranças de teste do faturamento e dos benefícios |
+
+Para Pix, `id_cobranca_mercado_pago` identifica a ordem e `id_pagamento_mercado_pago` identifica a transação. O QR Code e o Pix Copia e Cola são lidos do Mercado Pago e só são apresentados ao titular enquanto aguarda o pagamento.
 | data_cadastro | TIMESTAMPTZ | Sim | — |
 
 ### historico_assinaturas

@@ -1,11 +1,12 @@
 import { MercadoPagoConfig, PreApproval } from 'mercadopago';
 import { configuracao } from '../config';
 
-const cliente = new MercadoPagoConfig({ accessToken: configuracao.mp.tokenAcesso });
-const assinaturas = new PreApproval(cliente);
+function assinaturas() {
+  return new PreApproval(new MercadoPagoConfig({ accessToken: configuracao.mp.tokenAcesso }));
+}
 
 export async function criarAssinatura(parametros: { idAssinatura: number; valor: number; email: string; tokenCartao: string }) {
-  const retorno = await assinaturas.create({
+  const retorno = await assinaturas().create({
     body: {
       reason: 'HealthClub - assinatura mensal',
       external_reference: String(parametros.idAssinatura),
@@ -25,7 +26,7 @@ export async function criarAssinatura(parametros: { idAssinatura: number; valor:
 }
 
 export async function consultarAssinatura(id: string) {
-  const retorno = await assinaturas.get({ id });
+  const retorno = await assinaturas().get({ id });
   return { id: String(retorno.id), situacao: String(retorno.status), referenciaExterna: retorno.external_reference ?? null };
 }
 

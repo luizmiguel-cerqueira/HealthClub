@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#020d19">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'">
   <link rel="icon" type="image/svg+xml" href="imagens/HealthClub.svg">
   <title>Minha conta | HealthClub</title>
   <link rel="stylesheet" href="estilos.css">
@@ -17,11 +17,6 @@
     <symbol id="email" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
     <symbol id="cadeado" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
     <symbol id="olho" viewBox="0 0 24 24"><path d="M1.5 12Q12 -4 22.5 12 12 28 1.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
-    <symbol id="visto" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
-    <symbol id="cartao" viewBox="0 0 24 24"><rect x="1.5" y="4" width="21" height="16" rx="3"/><path d="M2 9h20M5 16h5"/></symbol>
-    <symbol id="pix" viewBox="0 0 24 24"><path d="m10 2-8 8q-2 2 0 4l8 8q2 2 4 0l8-8q2-2 0-4l-8-8q-2-2-4 0ZM4 8h3l4 4q1 1 2 0l4-4h3M4 16h3l4-4q1-1 2 0l4 4h3"/></symbol>
-    <symbol id="boleto" viewBox="0 0 24 24"><path d="M2 4v16M6 4v16M9 4v16M14 4v16M16 4v16M21 4v16"/></symbol>
-    <symbol id="copiar" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="14" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></symbol>
   </svg>
   <header class="cabecalho">
     <svg class="arco" viewBox="0 0 730 158" preserveAspectRatio="none" aria-hidden="true">
@@ -69,8 +64,14 @@
   </header>
 
   <main>
-    <noscript>Ative o JavaScript para navegar pela demonstração.</noscript>
-    <section class="acesso" id="acesso" aria-labelledby="titulo-acesso">
+    <noscript>Ative o JavaScript para acessar sua conta.</noscript>
+    <section id="servidor-local" class="resumo" hidden>
+      <h1>Acesse pelo <em>servidor</em></h1>
+      <p class="apoio">O cadastro e o login precisam do servidor do HealthClub. Na pasta do projeto, execute <code>npm run dev</code> e abra o endereço local.</p>
+      <a id="abrir-servidor" class="botao dourado" href="http://localhost:3000/conta.html" referrerpolicy="no-referrer">Abrir o HealthClub local</a>
+    </section>
+    <p id="carregando" class="apoio" role="status" hidden>Consultando sua conta…</p>
+    <section class="acesso" id="acesso" hidden aria-labelledby="titulo-acesso">
       <div class="retrato" aria-hidden="true">
         <div class="foto"></div>
         <p>Treine no ritmo<br>do seu <em>plantão.</em></p>
@@ -79,37 +80,34 @@
         </svg>
       </div>
       <div class="formularios">
-        <h1 id="titulo-acesso" tabindex="-1">Entre na sua <em>conta</em></h1>
-        <p class="apoio" id="aviso">Use os dados de exemplo para testar o acesso.</p>
-        <form id="login" autocomplete="off">
+        <h1 id="titulo-acesso" tabindex="-1"><span id="acao-acesso">Entre na sua</span> <em>conta</em></h1>
+        <p class="apoio" id="aviso">Informe seu e-mail e sua senha.</p>
+        <form id="login">
           <label for="email-login">E-mail</label>
           <div class="campo">
             <svg class="icone" aria-hidden="true"><use href="#email"/></svg>
-            <input type="email" id="email-login" value="marina@example.invalid" required>
+            <input type="email" id="email-login" autocomplete="username" maxlength="254" required>
           </div>
           <label for="senha-login">Senha</label>
           <div class="campo">
             <svg class="icone" aria-hidden="true"><use href="#cadeado"/></svg>
-            <input type="password" id="senha-login" autocomplete="off" required>
+            <input type="password" id="senha-login" autocomplete="current-password" maxlength="128" required>
             <button type="button" class="revelar" aria-label="Mostrar senha" aria-controls="senha-login" aria-pressed="false">
               <svg class="icone" aria-hidden="true"><use href="#olho"/></svg>
             </button>
           </div>
-          <div id="erro" role="alert" hidden>
-            Os dados não correspondem à conta de teste.
-            <button type="reset" class="atalho">Restaurar exemplo</button>
-          </div>
+          <p class="erro-conta" id="erro" role="alert"></p>
           <button type="submit" class="botao dourado">Entrar <svg class="icone" aria-hidden="true"><use href="#seta"/></svg></button>
           <p class="alternar">Ainda não tem conta? <a href="#cadastro">Criar conta</a></p>
         </form>
-        <form id="cadastro" autocomplete="off" hidden>
+        <form id="cadastro" hidden>
           <div class="campos">
-            <label class="inteiro">Nome completo<input type="text" id="nome" value="Marina Almeida" maxlength="80" required></label>
-            <label>CPF<input type="text" id="cpf" value="529.982.247-25" inputmode="numeric" maxlength="14" required></label>
-            <label>Data de nascimento<input type="date" id="nascimento" value="1991-05-12" required></label>
-            <label>E-mail<input type="email" id="email-cadastro" value="marina@example.invalid" required></label>
-            <label>WhatsApp com DDD<input type="tel" id="telefone" value="(11) 90000-0000" maxlength="15" required></label>
-            <label>Senha<input type="password" id="senha-cadastro" autocomplete="new-password" minlength="12" maxlength="128" required></label>
+            <label class="inteiro">Nome completo<input type="text" id="nome" autocomplete="name" maxlength="80" required></label>
+            <label>CPF<input type="text" id="cpf" placeholder="000.000.000-00" inputmode="numeric" maxlength="14" required></label>
+            <label>Data de nascimento<input type="date" id="nascimento" autocomplete="bday" required></label>
+            <label>E-mail<input type="email" id="email-cadastro" autocomplete="email" maxlength="254" required></label>
+            <label>WhatsApp com DDD<input type="tel" id="telefone" autocomplete="tel-national" placeholder="(11) 90000-0000" maxlength="15" required></label>
+            <label>Senha<input type="password" id="senha-cadastro" placeholder="Mínimo de 12 caracteres" autocomplete="new-password" minlength="12" maxlength="128" required></label>
             <label>Confirmar senha<input type="password" id="confirmacao" autocomplete="new-password" maxlength="128" required></label>
           </div>
           <label class="aceite">
@@ -117,109 +115,48 @@
             <span>Li e aceito os <a href="termos.html" target="_blank" rel="noopener">Termos de Uso</a> e a
               <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
           </label>
+          <p class="erro-conta" id="erro-cadastro" role="alert"></p>
           <button type="submit" class="botao dourado">Criar conta e continuar <svg class="icone" aria-hidden="true"><use href="#seta"/></svg></button>
           <p class="alternar">Já tem conta? <a href="#entrar">Entrar</a></p>
         </form>
       </div>
     </section>
 
-    <section id="pagamento" aria-labelledby="titulo-pagamento" hidden>
+    <section id="conta" aria-labelledby="titulo-conta" hidden>
       <div class="topo">
         <div>
-          <h1 id="titulo-pagamento" tabindex="-1">Forma de <em>pagamento</em></h1>
-          <p class="apoio">Escolha como pagar sua assinatura mensal.</p>
+          <h1 id="titulo-conta" tabindex="-1">Minha <em>conta</em></h1>
+          <p class="apoio" id="titular"></p>
         </div>
-        <button class="atalho sair" type="button">Sair da conta</button>
+        <button class="atalho sair" id="sair" type="button">Sair da conta</button>
       </div>
+      <p class="erro-conta" id="erro-sair" role="alert"></p>
       <div class="colunas">
-        <div class="escolha">
-          <fieldset>
-            <legend>Forma de pagamento</legend>
-            <label><input type="radio" name="forma" value="cartao" checked>
-              <svg class="icone" aria-hidden="true"><use href="#cartao"/></svg>Cartão<span> de crédito</span>
-            </label>
-            <label><input type="radio" name="forma" value="pix">
-              <svg class="icone" aria-hidden="true"><use href="#pix"/></svg>Pix
-            </label>
-            <label><input type="radio" name="forma" value="boleto">
-              <svg class="icone" aria-hidden="true"><use href="#boleto"/></svg>Boleto
-            </label>
-          </fieldset>
-          <div class="previa" id="dados-cartao">
-            <div class="cartao" aria-label="Cartão de exemplo com final 4242">
-              <div class="bandeira"><span class="chip"></span><span>HEALTH<b>CLUB</b></span></div>
-              <div class="numero">•••• &nbsp;•••• &nbsp;•••• &nbsp;4242</div>
-              <div class="titular"><span data-nome></span><span>12/30</span></div>
-            </div>
-            <p class="apoio">Cartão fictício. Você não precisa informar dados bancários.</p>
+        <section class="resumo">
+          <h2>Minha assinatura</h2>
+          <h3 id="situacao"></h3>
+          <dl id="contrato">
+            <div><dt>Plano</dt><dd id="plano"></dd></div>
+            <div><dt>Valor mensal</dt><dd id="valor"></dd></div>
+            <div><dt>Início</dt><dd id="inicio"></dd></div>
+            <div><dt id="rotulo-proxima">Próxima cobrança</dt><dd id="proxima-cobranca"></dd></div>
+          </dl>
+          <p class="apoio" id="aviso-pix" hidden>O Pix vale por um mês. Volte à sua conta no vencimento para renovar.</p>
+          <div class="total" id="sorte" hidden><span>Número da sorte</span><strong id="numero-sorte"></strong></div>
+          <div id="oferta" aria-live="polite" hidden>
+            <p class="apoio" id="nome-oferta"></p>
+            <div class="total" id="preco" hidden><span>Total mensal</span><strong id="preco-oferta"></strong></div>
+            <a class="botao dourado" id="assinar" href="assinar.html" hidden><span id="acao-assinar">Continuar para o pagamento</span> <svg class="icone" aria-hidden="true"><use href="#seta"/></svg></a>
+            <p class="nota" id="aviso-oferta"></p>
           </div>
-          <div class="previa" id="dados-pix" hidden>
-            <img width="154" height="154" src="imagens/pix-demo.png" alt="QR Code de demonstração, sem valor para pagamento">
-            <label for="codigo-pix">Pix Copia e Cola</label>
-            <div class="copiar">
-              <input id="codigo-pix" readonly value="HEALTHCLUB-PIX-DEMO-ASSINATURA">
-              <button type="button" id="copiar" class="botao"><svg class="icone" aria-hidden="true"><use href="#copiar"/></svg>Copiar</button>
-            </div>
-            <p id="retorno" class="apoio" role="status">Código de exemplo, sem valor bancário.</p>
-          </div>
-          <div class="previa" id="dados-boleto" hidden>
-            <div class="boleto">
-              <strong>HealthClub Mensal</strong>
-              <dl>
-                <div><dt>Pagador</dt><dd data-nome></dd></div>
-                <div><dt>Vencimento</dt><dd id="vencimento"></dd></div>
-                <div><dt>Valor</dt><dd data-valor></dd></div>
-              </dl>
-              <div class="barras" aria-hidden="true"></div>
-            </div>
-            <p class="apoio">Boleto de demonstração, sem valor bancário.</p>
-          </div>
-        </div>
-        <aside class="resumo">
-          <h2>Resumo da assinatura</h2>
-          <h3>HealthClub Mensal</h3>
-          <ul>
-            <li>Academias pela TotalPass</li>
-            <li>Descontos na InstruHealth Academy</li>
-            <li>Condições especiais com parceiros</li>
-            <li>Comunidade de profissionais da saúde</li>
-          </ul>
-          <div class="total"><span>Total mensal</span><strong data-valor></strong></div>
-          <button id="revisar" class="botao dourado" type="button">Revisar pagamento <svg class="icone" aria-hidden="true"><use href="#seta"/></svg></button>
-          <p class="nota">Demonstração sem cobrança real.</p>
-        </aside>
+        </section>
+        <section class="escolha">
+          <h2>Últimos pagamentos</h2>
+          <p class="apoio" id="sem-pagamentos">Você ainda não tem pagamentos registrados.</p>
+          <ul id="historico"></ul>
+        </section>
       </div>
     </section>
-
-    <section id="assinatura" class="resumo" aria-labelledby="titulo-assinatura" hidden>
-      <svg class="icone sucesso" aria-hidden="true"><use href="#visto"/></svg>
-      <h1 id="titulo-assinatura" tabindex="-1">Assinatura <em>ativa!</em></h1>
-      <p class="apoio">Pagamento simulado com sucesso. Nenhuma cobrança foi feita.</p>
-      <dl>
-        <div><dt>Titular</dt><dd data-nome></dd></div>
-        <div><dt>Plano</dt><dd>HealthClub Mensal</dd></div>
-        <div><dt>Valor mensal</dt><dd data-valor></dd></div>
-        <div><dt>Pagamento</dt><dd data-forma></dd></div>
-        <div><dt>Data da assinatura</dt><dd id="data"></dd></div>
-        <div><dt>Próxima cobrança simulada</dt><dd id="proxima"></dd></div>
-        <div><dt>Número da sorte</dt><dd>3483</dd></div>
-      </dl>
-      <a href="index.html" class="botao dourado">Voltar ao início</a>
-      <button class="atalho sair" type="button">Sair da conta</button>
-    </section>
-    <p class="rodape"><svg class="icone" aria-hidden="true"><use href="#cadeado"/></svg>Ambiente de demonstração. Use apenas dados fictícios.</p>
   </main>
-
-  <dialog aria-labelledby="titulo-dialogo">
-    <h2 id="titulo-dialogo">Confirmar <em>assinatura</em></h2>
-    <p class="apoio">Confira o plano e a forma de pagamento antes de concluir a simulação.</p>
-    <dl>
-      <div><dt>Plano</dt><dd>HealthClub Mensal</dd></div>
-      <div><dt>Pagamento</dt><dd data-forma></dd></div>
-      <div><dt>Total mensal</dt><dd data-valor></dd></div>
-    </dl>
-    <button type="button" class="botao dourado" id="confirmar">Confirmar simulação</button>
-    <button type="button" class="atalho" id="voltar" autofocus>Voltar ao pagamento</button>
-  </dialog>
 </body>
 </html>

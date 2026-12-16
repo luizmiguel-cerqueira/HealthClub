@@ -4,15 +4,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07111e">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'self'; object-src 'none'">
   <link rel="icon" type="image/svg+xml" href="imagens/HealthClub.svg">
   <title>Administração | HealthClub</title>
   <link rel="stylesheet" href="admin.css">
   <script src="admin.js" defer></script>
 </head>
 <body>
+  <noscript>Ative o JavaScript para usar o painel de administração.</noscript>
+  <section id="entrada" hidden>
+    <div class="painel">
+      <img src="imagens/HealthClub.svg" width="80" height="74" alt="HealthClub">
+      <h1>Administração</h1>
+      <p id="abrir-servidor" hidden>
+        Para consultar os dados, inicie o servidor do HealthClub e abra o
+        <a class="link" href="http://localhost:3000/admin.html" rel="noreferrer">painel local</a>.
+      </p>
+      <form id="acesso-admin" autocomplete="off">
+        <label for="chave-admin">Chave de acesso
+          <input type="password" id="chave-admin" required autocomplete="off" maxlength="512" disabled>
+        </label>
+        <p id="erro-acesso" role="alert"></p>
+        <button type="submit" class="primario">Entrar no painel</button>
+      </form>
+      <a href="index.html" class="link">Voltar ao site</a>
+    </div>
+  </section>
   <button id="fundo" aria-label="Fechar navegação" hidden></button>
-  <aside id="lateral" aria-label="Administração">
+  <aside id="lateral" hidden aria-label="Administração">
     <a href="#visao-geral" class="marca" aria-label="HealthClub — Visão geral">
       <svg viewBox="0 0 279 74" aria-hidden="true">
         <svg viewBox="217 268 430 530" width="62" height="74">
@@ -23,27 +42,26 @@
     </a>
     <nav id="navegacao" aria-label="Menu principal"></nav>
     <div class="perfil">
-      <span class="avatar ouro">ML</span>
-      <div><strong>Marina Lopes</strong><small>Administradora</small></div>
+      <span class="avatar ouro">HC</span>
+      <div><strong>Administração</strong><small>Somente leitura</small></div>
       <a href="index.html" class="quadrado" title="Voltar ao site" aria-label="Voltar ao site" data-icone="sair"></a>
     </div>
   </aside>
-  <main>
+  <main hidden>
     <header class="barra">
       <button id="menu" class="quadrado" aria-label="Abrir menu" aria-controls="lateral" aria-expanded="false" data-icone="menu"></button>
       <button id="pesquisa" aria-label="Buscar cliente" aria-keyshortcuts="Control+k Meta+k">
         <span data-icone="buscar"></span><span>Buscar cliente...</span><kbd>Ctrl K</kbd>
       </button>
-      <div class="ambiente"><span></span>Dados fictícios</div>
-      <button class="reiniciar" id="reiniciar" aria-label="Reiniciar demonstração" title="Reiniciar demonstração">
-        <span data-icone="reiniciar"></span><span>Reiniciar</span>
+      <div class="ambiente"><span></span>Somente leitura</div>
+      <button class="atualizar" id="atualizar" aria-label="Atualizar painel" title="Atualizar painel">
+        <span data-icone="atualizar"></span><span>Atualizar</span>
       </button>
       <button class="quadrado" id="sino" aria-label="Ver pendências" data-icone="sino"></button>
+      <button class="quadrado" id="sair" title="Sair do painel" aria-label="Sair do painel" data-icone="sair" hidden></button>
     </header>
     <div id="tela"></div>
-    <noscript>Ative o JavaScript para usar a demonstração do painel.</noscript>
   </main>
   <dialog id="janela" aria-labelledby="titulo-janela"></dialog>
-  <div id="aviso" role="status" hidden></div>
 </body>
 </html>

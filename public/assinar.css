@@ -1,5 +1,4 @@
 .campos { margin-top: 1.15rem; }
-.campos + h2 { margin-top: 2rem; }
 .campos label { min-width: 0; }
 #formulario, #como, #faq { margin-top: 2rem; }
 #como, #faq { padding-top: 2rem; border-top: 1px solid var(--borda); }
@@ -11,6 +10,8 @@ summary { font-weight: 600; cursor: pointer; }
 details p { color: var(--suave); margin-top: .7rem; line-height: 1.5; max-width: 72ch; }
 .alternar { display: block; }
 .agradecimento { display: none; }
+#acessarConta { max-width: 20rem; }
+#titular, #email { overflow-wrap: anywhere; min-width: 0; }
 .msg:not(:empty), #erroGeral:not(:empty) {
   display: block;
   font-size: .91rem;
@@ -21,4 +22,56 @@ details p { color: var(--suave); margin-top: .7rem; line-height: 1.5; max-width:
 .botao:disabled { opacity: .65; cursor: not-allowed; }
 @media (min-width: 851px) {
   .resumo { position: sticky; top: 1.5rem; }
+}
+
+#meios { border: 0; min-width: 0; padding: 0; margin: 2rem 0 0; }
+#meios legend { padding: 0; font-size: 1.35rem; font-weight: 650; letter-spacing: -.03em; }
+.opcoes { display: flex; gap: .65rem; margin-top: 1rem; flex-wrap: wrap; }
+.opcoes label {
+  padding: .9rem;
+  border: 1px solid var(--borda);
+  border-radius: .8rem;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  flex: 1 0 auto;
+  background: #04101d;
+  font-weight: 620;
+  cursor: pointer;
+}
+.opcoes label:has(:checked) { border-color: var(--dourado); background: #ffaf4112; color: var(--dourado); }
+.opcoes input { margin: 0; padding: 0; width: 1.05rem; height: 1.05rem; accent-color: var(--dourado); cursor: pointer; }
+#instrucoes { font-size: .95rem; }
+#pagamentoPix { margin-top: 0; }
+.colunas > * { min-width: 0; }
+#qrPix {
+  display: block;
+  margin: 1.4rem auto;
+  background: white;
+  padding: .75rem;
+  border-radius: 1rem;
+  width: min(100%, 17rem);
+  height: auto;
+}
+#copiaCola { margin-top: 1.25rem; }
+#copiaCola label { font-weight: 620; }
+.copiar { display: flex; gap: .65rem; align-items: center; margin-top: .45rem; }
+#codigoPix { font: .95rem monospace; }
+#copiarPix { width: auto; min-height: 3rem; flex: none; font-size: 1rem; }
+#repetirPix { width: 100%; }
+#retornoPix:empty, #retornoCopia:empty { display: none; }
+@media (max-width: 460px) {
+  .copiar { flex-direction: column; }
+  #copiarPix { width: 100%; }
+}
+
+.aviso-teste {
+  color: #ffce80;
+  border: 1px solid #b57c2b;
+  background: #342413;
+  padding: .85rem 1rem;
+  border-radius: .8rem;
+  font-weight: 600;
+  line-height: 1.45;
+  margin-top: 1rem;
 }

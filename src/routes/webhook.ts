@@ -1,4 +1,5 @@
-import crypto from 'crypto';
+import { WebhookSignatureValidator } from 'mercadopago';
+import { notificarPix } from '../cobrancasPix';
 import { Request, Router } from 'express';
 import { configuracao } from '../config';
 import { banco } from '../db';
@@ -9,29 +10,31 @@ export const rotasNotificacoes = Router();
 
 function assinaturaValida(requisicao: Request, idRecurso: string): boolean {
   const segredo = configuracao.mp.segredoWebhook;
-  if (!segredo) return configuracao.ambiente !== 'production'; // em produção, a assinatura é obrigatória
-  const cabecalho = String(requisicao.headers['x-signature'] ?? '');
-  const partes: Record<string, string> = {};
-  for (const parte of cabecalho.split(',')) {
-    const [chave, valor] = parte.trim().split('=');
-    if (chave && valor) partes[chave] = valor;
+  if (!segredo) return false;
+  const assinatura = requisicao.get('x-signature') ?? '';
+  const idRequisicao = requisicao.get('x-request-id');
+  const instante = /(?:^|,)\s*ts=(\d{10}|\d{13})(?:,|$)/.exec(assinatura)?.[1];
+  if (!idRequisicao || !instante) return false;
+  // O SDK calcula a tolerância em segundos. O provedor também envia milissegundos.
+  const milissegundos = Number(instante) * (instante.length === 10 ? 1000 : 1);
+  if (Math.abs(Date.now() - milissegundos) > 300_000) return false;
+  try {
+    WebhookSignatureValidator.validate({
+      xSignature: assinatura, xRequestId: idRequisicao, dataId: idRecurso.toLowerCase(), secret: segredo,
+    });
+    return true;
+  } catch {
+    return false;
   }
-  if (!partes.ts || !partes.v1) return false;
-  const instante = Number(partes.ts);
-  if (!Number.isFinite(instante)) return false;
-  const agora = Math.floor(Date.now() / 1000);
-  if (Math.abs(agora - instante) > 300) return false;
-  const manifesto = `id:${idRecurso.toLowerCase()};request-id:${requisicao.headers['x-request-id'] ?? ''};ts:${partes.ts};`;
-  const esperado = crypto.createHmac('sha256', segredo).update(manifesto).digest('hex');
-  const assinaturaEsperada = Buffer.from(esperado);
-  const assinaturaRecebida = Buffer.from(partes.v1);
-  return assinaturaEsperada.length === assinaturaRecebida.length && crypto.timingSafeEqual(assinaturaEsperada, assinaturaRecebida);
 }
 
 async function sincronizarAssinatura(idAssinaturaMp: string) {
   const mp = await consultarAssinatura(idAssinaturaMp);
   const resultado = await banco.query(
-    'SELECT id_assinatura FROM assinaturas WHERE id_assinatura_mercado_pago = $1 OR (id_assinatura_mercado_pago IS NULL AND id_assinatura::text = $2) LIMIT 1',
+    `SELECT id_assinatura FROM assinaturas a WHERE id_assinatura_mercado_pago = $1
+       OR (id_assinatura_mercado_pago IS NULL AND id_assinatura::text = $2
+         AND NOT EXISTS (SELECT FROM pagamentos p WHERE p.id_assinatura = a.id_assinatura AND p.referencia_pix IS NOT NULL))
+       LIMIT 1`,
     [mp.id, mp.referenciaExterna ?? ''],
   );
   if (!resultado.rows[0]) throw new Error(`Assinatura ${mp.id} sem assinante correspondente`);
@@ -45,16 +48,22 @@ rotasNotificacoes.post('/mercadopago', async (requisicao, resposta) => {
   const tipoEvento = String(requisicao.body?.type ?? requisicao.query.type ?? requisicao.query.topic ?? '');
   if (!idRecurso || !assinaturaValida(requisicao, idRecurso)) return resposta.sendStatus(401);
 
+  const ehOrdem = tipoEvento === 'order' || String(requisicao.body?.action ?? '').startsWith('order.');
+  // A notificação só identifica a ordem. O estado autoritativo sempre vem da consulta ao provedor.
+  const dados = ehOrdem ? { id: idRecurso, action: requisicao.body?.action } : requisicao.body;
   const insercao = await banco.query(
     `INSERT INTO notificacoes_recebidas (tipo_evento, id_recurso_externo, dados_recebidos)
      VALUES ($1, $2, $3)
      RETURNING id_notificacao`,
-    [tipoEvento, idRecurso, JSON.stringify(requisicao.body ?? {})],
+    [tipoEvento, idRecurso, JSON.stringify(dados ?? {})],
   );
   const idNotificacao = insercao.rows[0].id_notificacao;
   try {
     let idAssinatura: string | null = null;
-    if (tipoEvento === 'subscription_preapproval') {
+    if (ehOrdem) {
+      const id = await notificarPix(idRecurso.toUpperCase());
+      idAssinatura = id == null ? null : String(id);
+    } else if (tipoEvento === 'subscription_preapproval') {
       idAssinatura = await sincronizarAssinatura(idRecurso);
     } else if (['subscription_authorized_payment', 'payment_failed', 'subscription_payment_failed'].includes(tipoEvento)) {
       const pagamento = await consultarPagamentoAutorizado(idRecurso);
