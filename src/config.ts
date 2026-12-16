@@ -10,14 +10,16 @@ export const configuracao = {
   ambiente: process.env.NODE_ENV ?? 'development',
   porta: Number(process.env.PORT ?? 3000),
   urlAplicacao: obrigatoria('URL_APLICACAO'),
+  chaveAdmin: process.env.CHAVE_ADMIN?.trim() ?? '',
   urlBanco: obrigatoria('URL_BANCO'),
 
   urlGrupoWhatsapp: process.env.URL_GRUPO_WHATSAPP ?? '',
   versaoTermos: process.env.VERSAO_TERMOS ?? '2026-12-09',
   mp: {
-    tokenAcesso: obrigatoria('MP_TOKEN_ACESSO'),
-    chavePublica: obrigatoria('MP_CHAVE_PUBLICA'),
-    segredoWebhook: process.env.MP_SEGREDO_WEBHOOK ?? '',
+    tokenAcesso: process.env.MP_TOKEN_ACESSO?.trim() ?? '',
+    chavePublica: process.env.MP_CHAVE_PUBLICA?.trim() ?? '',
+    segredoWebhook: process.env.MP_SEGREDO_WEBHOOK?.trim() ?? '',
+    pixTeste: process.env.NODE_ENV !== 'production',
   },
   totalpass: {
     modo: (process.env.TOTALPASS_MODO ?? 'csv') as 'csv' | 'api',

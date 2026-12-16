@@ -11,6 +11,14 @@ CREATE TABLE IF NOT EXISTS clientes (
   data_atualizacao TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+-- Um novo acesso substitui a sessão anterior. Clientes antigos podem não ter senha.
+ALTER TABLE clientes
+  ADD COLUMN IF NOT EXISTS senha_hash TEXT,
+  ADD COLUMN IF NOT EXISTS sessao_hash TEXT,
+  ADD COLUMN IF NOT EXISTS sessao_expira_em TIMESTAMPTZ;
+CREATE UNIQUE INDEX IF NOT EXISTS clientes_email_login ON clientes (lower(email)) WHERE senha_hash IS NOT NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS clientes_sessao ON clientes (sessao_hash) WHERE sessao_hash IS NOT NULL;
+
 CREATE TABLE IF NOT EXISTS planos (
   id_plano BIGSERIAL PRIMARY KEY,
   nome TEXT NOT NULL UNIQUE,
@@ -56,6 +64,16 @@ CREATE TABLE IF NOT EXISTS pagamentos (
   data_cadastro TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS pagamentos_assinatura ON pagamentos(id_assinatura, data_vencimento);
+
+-- Uma tentativa de Pix tem uma única referência, mantida nas repetições do pedido.
+ALTER TABLE pagamentos
+  ADD COLUMN IF NOT EXISTS referencia_pix UUID,
+  ADD COLUMN IF NOT EXISTS pix_expira_em TIMESTAMPTZ,
+  ADD COLUMN IF NOT EXISTS pix_consultado_em TIMESTAMPTZ,
+  ADD COLUMN IF NOT EXISTS pix_teste BOOLEAN NOT NULL DEFAULT false;
+CREATE UNIQUE INDEX IF NOT EXISTS pagamentos_referencia_pix ON pagamentos(referencia_pix) WHERE referencia_pix IS NOT NULL;
+CREATE INDEX IF NOT EXISTS pagamentos_pix_pendentes ON pagamentos(pix_consultado_em NULLS FIRST)
+  WHERE referencia_pix IS NOT NULL AND situacao = 'pendente';
 
 CREATE TABLE IF NOT EXISTS historico_assinaturas (
   id_historico BIGSERIAL PRIMARY KEY,

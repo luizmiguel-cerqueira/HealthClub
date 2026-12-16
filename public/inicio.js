@@ -29,3 +29,31 @@ function atualizarNavegacao() {
 }
 window.addEventListener('hashchange', atualizarNavegacao);
 atualizarNavegacao();
+
+async function carregarPlano() {
+  const oferta = document.querySelector('#planos');
+  const preco = oferta.querySelector('strong');
+  const [antes, depois] = oferta.querySelectorAll('span');
+  try {
+    const resposta = await fetch('/api/config', { cache: 'no-store', signal: AbortSignal.timeout(10000) });
+    if (!resposta.ok) throw new Error();
+    const { plano } = await resposta.json();
+    if (!plano) throw new Error();
+    const valor = plano.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    antes.textContent = 'por apenas';
+    const simbolo = document.createElement('small');
+    simbolo.textContent = 'R$';
+    preco.replaceChildren(simbolo, ' ' + valor);
+    depois.textContent = 'por mês';
+    oferta.setAttribute('aria-label', 'Associar por R$ ' + valor + ' por mês');
+  } catch {
+    antes.textContent = 'Plano mensal';
+    preco.textContent = '—';
+    depois.textContent = 'Indisponível';
+    oferta.setAttribute('aria-label', 'Plano indisponível. Acessar minha conta');
+  }
+}
+
+if (location.protocol !== 'file:' && !location.hostname.endsWith('.github.io')) {
+  carregarPlano();
+}

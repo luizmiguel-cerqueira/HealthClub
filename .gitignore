@@ -13,3 +13,4 @@ dist
 credentials*.json
 service-account*.json
 exports
+/screenshots/

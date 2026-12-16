@@ -9,7 +9,6 @@
   <link rel="stylesheet" href="estilos.css">
   <link rel="stylesheet" href="conta.css">
   <link rel="stylesheet" href="assinar.css">
-  <script src="https://sdk.mercadopago.com/js/v2" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -59,27 +58,42 @@
   </header>
   <main>
     <section id="areaAssinatura">
-      <h1 id="assinar">Assinatura <em>mensal</em></h1>
-      <p class="apoio">Pagamento recorrente com cartão de crédito pelo Mercado Pago.</p>
-      <form id="formulario" class="colunas" novalidate>
+      <h1 id="assinar" tabindex="-1">Assinatura <em>mensal</em></h1>
+      <p class="apoio">Pagamento pelo Mercado Pago.</p>
+      <p class="apoio" role="status" id="orientacao">Consultando o plano…</p>
+      <a class="botao dourado" id="acessarConta" href="conta.html#entrar" hidden>Minha conta</a>
+      <noscript>Ative o JavaScript para acessar sua assinatura.</noscript>
+      <form id="formulario" class="colunas" novalidate hidden>
         <div class="escolha">
           <h2>Seus dados</h2>
-          <div class="campos">
-            <label class="inteiro">Nome completo<input type="text" id="nome" autocomplete="name" aria-describedby="erro-nome"><span id="erro-nome" class="msg" data-for="nome"></span></label>
-            <label>CPF<input type="text" id="cpf" inputmode="numeric" placeholder="000.000.000-00" maxlength="14" aria-describedby="erro-cpf"><span id="erro-cpf" class="msg" data-for="cpf"></span></label>
-            <label>Data de nascimento<input type="date" id="dataNascimento" aria-describedby="erro-dataNascimento"><span id="erro-dataNascimento" class="msg" data-for="dataNascimento"></span></label>
-            <label>E-mail<input type="email" id="email" autocomplete="email" aria-describedby="erro-email"><span id="erro-email" class="msg" data-for="email"></span></label>
-            <label>WhatsApp com DDD<input type="tel" id="telefone" inputmode="tel" placeholder="(21) 99999-9999" maxlength="15" aria-describedby="erro-telefone"><span id="erro-telefone" class="msg" data-for="telefone"></span></label>
-          </div>
-          <h2>Cartão de crédito</h2>
-          <div id="dadosCartao" class="campos">
+          <dl>
+            <div><dt>Titular</dt><dd id="titular"></dd></div>
+            <div><dt>E-mail</dt><dd id="email"></dd></div>
+          </dl>
+          <a class="alternar" href="conta.html">Voltar à minha conta</a>
+          <fieldset id="meios">
+            <legend>Forma de pagamento</legend>
+            <div class="opcoes">
+              <label id="opcaoPix">
+                <input type="radio" name="forma" value="pix" id="pix">
+                <span>Pix</span>
+              </label>
+              <label id="opcaoCartao">
+                <input type="radio" name="forma" value="cartao" id="cartao">
+                <span>Cartão de crédito</span>
+              </label>
+            </div>
+          </fieldset>
+          <p class="apoio" id="instrucoes"></p>
+          <p class="aviso-teste" id="testePix" role="alert" hidden>Ambiente de teste do Mercado Pago. Não faça uma transferência real.</p>
+          <div id="dadosCartao" class="campos" hidden>
             <label class="inteiro">Número do cartão<input type="text" id="numeroCartao" inputmode="numeric" placeholder="0000 0000 0000 0000" maxlength="19" autocomplete="cc-number" aria-describedby="erro-numeroCartao"><span id="erro-numeroCartao" class="msg" data-for="numeroCartao"></span></label>
             <label class="inteiro">Nome impresso no cartão<input type="text" id="nomeCartao" autocomplete="cc-name" aria-describedby="erro-nomeCartao"><span id="erro-nomeCartao" class="msg" data-for="nomeCartao"></span></label>
             <label>Validade<input type="text" id="validadeCartao" inputmode="numeric" placeholder="MM/AA" maxlength="5" autocomplete="cc-exp" aria-describedby="erro-validadeCartao"><span id="erro-validadeCartao" class="msg" data-for="validadeCartao"></span></label>
             <label>Código de segurança<input type="text" id="codigoSeguranca" inputmode="numeric" placeholder="123" maxlength="4" autocomplete="cc-csc" aria-describedby="erro-codigoSeguranca"><span id="erro-codigoSeguranca" class="msg" data-for="codigoSeguranca"></span></label>
           </div>
           <label class="aceite">
-            <input type="checkbox" id="aceite" aria-describedby="erro-aceite">
+            <input type="checkbox" id="aceite" required aria-describedby="erro-aceite">
             <span>Li e aceito os <a href="termos.html" target="_blank" rel="noopener">Termos de Uso</a>
               e a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
           </label>
@@ -87,37 +101,66 @@
         </div>
         <aside class="resumo">
           <h2>Resumo da assinatura</h2>
-          <h3>HealthClub Mensal</h3>
+          <h3 id="plano"></h3>
           <ul>
             <li>Acesso às academias TotalPass</li>
             <li>Descontos na InstruHealth Academy</li>
             <li>Comunidade no WhatsApp</li>
             <li>Número da sorte para campanhas</li>
           </ul>
-          <div class="total"><span>Total mensal</span><strong>R$ 69,90</strong></div>
-          <button class="botao dourado" type="submit" id="pagar" disabled>Assinar por R$ 69,90/mês</button>
+          <div class="total"><span>Total mensal</span><strong id="mensalidade"></strong></div>
+          <button class="botao dourado" type="submit" id="pagar" disabled>Assinar</button>
           <p id="erroGeral" role="alert"></p>
-          <noscript>Ative o JavaScript para assinar.</noscript>
           <a class="alternar" href="#faq">Perguntas frequentes</a>
         </aside>
       </form>
     </section>
+    <section id="pagamentoPix" aria-labelledby="tituloPix" class="colunas" hidden>
+      <div class="escolha">
+        <h1 id="tituloPix" tabindex="-1">Pagamento <em>Pix</em></h1>
+        <p class="aviso-teste" id="testeCobranca" role="alert" hidden>Ambiente de teste do Mercado Pago. Não faça uma transferência real.</p>
+        <p id="estadoPix" class="apoio" role="status"></p>
+        <div id="dadosPix" hidden>
+          <img id="qrPix" width="260" height="260" alt="QR Code para pagar a mensalidade por Pix" hidden>
+          <div id="copiaCola" hidden>
+            <label for="codigoPix">Pix Copia e Cola</label>
+            <div class="copiar">
+              <input id="codigoPix" readonly spellcheck="false" autocomplete="off">
+              <button class="botao" type="button" id="copiarPix">Copiar código</button>
+            </div>
+            <p class="apoio" id="retornoCopia" role="status"></p>
+          </div>
+        </div>
+      </div>
+      <aside class="resumo">
+        <h2>Resumo do pagamento</h2>
+        <h3 id="nomePlanoPix"></h3>
+        <div class="total"><span>Valor do Pix</span><strong id="valorPix"></strong></div>
+        <p class="apoio" id="validadePix"></p>
+        <button type="button" class="botao dourado" id="consultarPix">Verificar pagamento</button>
+        <p class="nota" id="retornoPix" role="status"></p>
+        <button type="button" class="atalho alternar" id="repetirPix" hidden>Tentar gerar o Pix novamente</button>
+        <a href="conta.html" class="alternar">Minha conta</a>
+      </aside>
+    </section>
     <section class="resumo agradecimento" id="agradecimento" tabindex="-1">
       <h2>Bem-vindo(a) ao HealthClub, <span id="primeiroNome"></span>!</h2>
-      <p class="apoio">Pagamento aprovado. Você receberá a confirmação por e-mail e WhatsApp.</p>
+      <p class="apoio">Consulte o andamento da sua assinatura em Minha conta.</p>
       <div class="numeroSorte total">Seu número da sorte <b id="numeroSorte"></b></div>
-      <a class="botao dourado" id="grupoWhatsapp" href="#">Entrar na comunidade no WhatsApp</a>
+      <a class="botao dourado" id="grupoWhatsapp" href="#" hidden>Entrar na comunidade no WhatsApp</a>
+      <a href="conta.html" class="alternar">Minha conta</a>
     </section>
     <section id="como">
       <h2>Como funciona</h2>
       <ol>
-        <li>Preencha seus dados e confira os termos.</li>
-        <li>Autorize a assinatura de R$ 69,90 por mês com cartão de crédito.</li>
+        <li>Entre na sua conta e confira os termos.</li>
+        <li>Confira o valor, escolha a forma de pagamento e siga as instruções.</li>
         <li>Após a ativação, você recebe as orientações de acesso à comunidade e à TotalPass.</li>
       </ol>
     </section>
     <section id="faq">
       <h2>Perguntas frequentes</h2>
+      <details><summary>Como renovo o plano com Pix?</summary><p>O pagamento cobre uma mensalidade. Na data de renovação, acesse Minha conta e gere um novo Pix. Você confirma cada pagamento no aplicativo do seu banco.</p></details>
       <details><summary>Em quanto tempo meu acesso à TotalPass é liberado?</summary><p>Depois da aprovação do pagamento, a liberação acontece em até 24 horas úteis. Esse prazo será confirmado conforme o contrato da InstruHealth com a TotalPass.</p></details>
       <details><summary>Posso cancelar quando quiser?</summary><p>Sim. Não há fidelidade. Ao cancelar ou se o pagamento falhar, o benefício é encerrado no ciclo seguinte.</p></details>
       <details><summary>Meus dados estão seguros?</summary><p>Usamos seus dados apenas para ativar a assinatura e o benefício, em conformidade com a LGPD. Os dados do cartão são tratados diretamente pelo Mercado Pago.</p></details>
